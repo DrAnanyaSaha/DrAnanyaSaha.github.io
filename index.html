@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dr Otaku · Ananya Saha, PhD — Manga & Anime Scholar</title>
+<meta name="description" content="Dr Ananya Saha (Dr Otaku) — Assistant Professor at BIT Mesra. Manga studies, anime, popular culture, soft power, digital humanities and Gen-AI ethics." />
+<meta property="og:title" content="Dr Otaku · Ananya Saha, PhD" />
+<meta property="og:description" content="Assistant professor by day, geek par excellence by night. Manga, anime, soft power & digital humanities." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/img/scholar-cat.png" />
+<meta name="theme-color" content="#0e0b16" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff4f8b'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E漫%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ═════════════ LOADER (anime opening) ═════════════ -->
+<div id="loader" aria-live="polite">
+  <div class="ld-half ld-a"></div><div class="ld-half ld-b"></div>
+  <div class="ld-speed" id="ldSpeed"></div>
+  <div class="ld-stage" id="ldStage">
+    <div class="ld-credit" id="cr1"><small>A</small>DR OTAKU<small>PRODUCTION</small></div>
+    <div class="ld-credit" id="cr2"><img src="assets/img/scholar-cat.png" alt="" /><span><small>in association with</small>PROFESSOR NEKO</span></div>
+    <div class="ld-kanji jp" id="ldKanji"></div>
+    <div class="ld-title" id="ldTitle">
+      <div class="lt-sun"></div>
+      <div class="lt-jp jp">ドクター・オタク</div>
+      <h2 class="lt-main">DR.<b>OTAKU</b></h2>
+      <p class="lt-ep">EPISODE 01 · <i>The Scholar Who Read Too Much Manga</i></p>
+    </div>
+  </div>
+  <div class="ld-bar top"></div><div class="ld-bar bottom"></div>
+  <div class="ld-hud">
+    <span class="ld-tip" id="ldTip">Inking the panels…</span>
+    <span class="ld-meter"><i id="ldFill"></i></span>
+    <span class="ld-count"><b id="ldNum">0</b>%</span>
+  </div>
+  <button class="ld-skip" id="ldSkip">SKIP ▶▶</button>
+  <div class="ld-slash" id="ldSlash"></div>
+  <div class="ld-flash" id="ldFlash"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- cursor -->
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span></span></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ═════════════ NAV ═════════════ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="logo magnetic" data-cursor="TOP">
+    <span class="logo-mark">漫</span><span>Dr.Otaku</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about" data-cursor="GO">About</a>
+    <a href="#journey" data-cursor="GO">Journey</a>
+    <a href="#publications" data-cursor="GO">Volumes</a>
+    <a href="#achievements" data-cursor="GO">Cards</a>
+    <a href="#talks" data-cursor="GO">World Tour</a>
+    <a href="#blog" data-cursor="GO">Blog</a>
+    <a href="#contact" data-cursor="GO">Contact</a>
+  </nav>
+  <button class="tour-btn magnetic" id="tourBtn" data-cursor="NYA!"><span>🐾</span> Cat Tour</button>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ═════════════ HERO ═════════════ -->
+<section id="hero" class="hero">
+  <div class="letterbox top" aria-hidden="true"></div><div class="letterbox bottom" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="flare" aria-hidden="true"></div>
+  <div class="scene" id="scene">
+    <div class="layer sky" data-depth="0"></div>
+    <div class="layer stars" id="stars" data-depth="0.04"></div>
+    <div class="layer" data-depth="0.08"><div class="sun"></div></div>
+    <div class="layer" data-depth="0.14">
+      <svg class="mountains" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 400 L0 330 C240 300 420 250 600 270 C820 290 1000 220 1200 250 C1320 268 1400 280 1440 286 L1440 400Z" fill="#6b3f8f" opacity=".55"/>
+        <path d="M0 400 L0 310 C200 270 380 210 560 130 L640 90 C660 80 690 80 710 90 L790 132 C970 220 1210 268 1440 300 L1440 400Z" fill="#45286a"/>
+        <path d="M560 130 L640 90 C660 80 690 80 710 90 L790 132 L760 142 L736 126 L712 148 L688 122 L664 146 L640 124 L612 144Z" fill="#fbe9ff"/>
+      </svg>
+    </div>
+    <div class="layer clouds" data-depth="0.22"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+    <div class="layer" data-depth="0.32"><svg class="city" id="city" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice"></svg></div>
+    <div class="layer" data-depth="0.5">
+      <svg class="torii" viewBox="0 0 300 270" aria-hidden="true">
+        <path d="M4 34 Q150 6 296 34 L290 54 Q150 30 10 54Z" fill="#1b0e26"/>
+        <path d="M18 56 Q150 38 282 56 L280 66 Q150 50 20 66Z" fill="#e2364b"/>
+        <rect x="36" y="92" width="228" height="16" fill="#e2364b"/>
+        <rect x="70" y="56" width="20" height="214" fill="#e2364b"/>
+        <rect x="210" y="56" width="20" height="214" fill="#e2364b"/>
+        <rect x="140" y="64" width="20" height="30" fill="#1b0e26"/>
+        <rect x="64" y="254" width="32" height="16" fill="#1b0e26"/>
+        <rect x="204" y="254" width="32" height="16" fill="#1b0e26"/>
+      </svg>
+    </div>
+    <div class="layer fg" data-depth="0.75">
+      <svg class="ground" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 200 L0 120 C180 90 340 140 520 118 C720 92 900 150 1100 120 C1260 98 1360 110 1440 104 L1440 200Z" fill="#140a1f"/>
+      </svg>
+      <svg class="branch" id="branch" viewBox="0 0 600 360" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-kicker"><span class="jp">こんにちは!</span> Hello, I'm</p>
+    <h1 class="hero-title" aria-label="Dr. Otaku">
+      <span class="t-line t-small" data-text="DR.">DR.</span>
+      <span class="t-line t-big" data-text="OTAKU" id="otakuWord">OTAKU</span>
+    </h1>
+    <p class="hero-aka">aka <strong>Ananya Saha, PhD</strong></p>
+    <p class="hero-role"><span class="role-pre">▸</span> <span id="typer"></span><span class="caret">|</span></p>
+    <div class="hero-cta">
+      <a class="btn primary magnetic" href="#about" data-cursor="READ">Start Reading <b>▶</b></a>
+      <button class="btn ghost magnetic" id="heroTour" data-cursor="NYA!">🐾 Take the Cat Tour</button>
+    </div>
+  </div>
+
+  <div class="hero-chara" id="heroChara" data-cursor="POKE">
+    <div class="bubble" id="heroBubble">Otakus of the World, Unite!</div>
+    <div class="chara-host" id="charaHost"></div>
+  </div>
+
+  <div class="hero-vertical jp" aria-hidden="true">ドクター・オタク ✦ 漫画研究者</div>
+  <div class="scroll-hint" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee m1"><div class="m-track">MANGA ✦ 漫画 ✦ ANIME ✦ アニメ ✦ SOFT POWER ✦ GLOBALIZATION ✦ 二次元 ✦ DIGITAL HUMANITIES ✦ GEN-AI ETHICS ✦ ISEKAI ✦ INDOMANGA ✦ POSTHUMAN ✦&nbsp;</div></div>
+  <div class="marquee m2"><div class="m-track">オタク ✦ OTAKUS OF THE WORLD, UNITE! ✦ CONNECT ✦ COLLABORATE ✦ CREATE ✦ 先生 ✦ COMICS STUDIES ✦ CULTURAL ANALYTICS ✦&nbsp;</div></div>
+</div>
+
+<!-- ═════════════ ABOUT ═════════════ -->
+<section id="about" class="section paper">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">紹介</span>
+    <span class="chapter">CHAPTER 01 · 紹介</span>
+    <h2 class="sec-title" data-split>Meet Dr Otaku</h2>
+  </div>
+
+  <div class="manga-page">
+    <article class="panel p-a tilt" data-cursor="ドン!">
+      <div class="speedlines"></div>
+      <p class="panel-label">PANEL 1</p>
+      <p class="big-quote">Assistant professor <em>by day</em>,<br/>geek par excellence <em>by night</em>.</p>
+      <img class="pop-out" src="assets/img/scholar-cat.png" alt="Dr Otaku's scholar-cat mascot reading a book" loading="lazy" />
+      <span class="sfx-static jp">ゴゴゴ</span>
+    </article>
+    <article class="panel p-b tilt">
+      <p class="panel-label">NOW PLAYING</p>
+      <h3>Assistant Professor</h3>
+      <p>Department of Humanities &amp; Social Sciences, <strong>Birla Institute of Technology, Mesra</strong>, Ranchi. Supervising three registered PhD scholars.</p>
+    </article>
+    <article class="panel p-c tilt screentone">
+      <p class="panel-label">ORIGIN ARC</p>
+      <h3>PhD, JNU (2020)</h3>
+      <p><em>“The Gaikokujin and its Kin: A Study of the Representation of the ‘Outsider’ in Modern Manga.”</em> On how the outsider in Japanese manga intersects with globalization and soft power.</p>
+    </article>
+    <article class="panel p-d tilt">
+      <p class="panel-label">CURRENT QUEST</p>
+      <h3>Exploring</h3>
+      <div class="chips"><span>Gen-AI ethics</span><span>Digital humanities</span><span>Cultural analytics</span><span>Posthumanism</span></div>
+    </article>
+    <article class="panel p-e tilt dark">
+      <div class="speech">Otakus of the world, <b>unite!</b></div>
+      <p class="small">7+ years teaching UG, PG &amp; PhD courses, with publications from Bloomsbury, Rowman &amp; Littlefield, Leuven UP and more. She talks manga, anime and comics with academics and superfans alike.</p>
+    </article>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><b data-count="7" data-suffix="+">0</b><span>years teaching</span></div>
+    <div class="stat"><b data-count="18">0</b><span>publications &amp; chapters</span></div>
+    <div class="stat"><b data-count="24">0</b><span>talks &amp; invited lectures</span></div>
+    <div class="stat"><b data-count="15" data-suffix="+">0</b><span>PG dissertations supervised</span></div>
+    <div class="stat"><b data-count="150" data-suffix="+">0</b><span>UG students mentored</span></div>
+  </div>
+</section>
+
+<!-- ═════════════ RESEARCH ═════════════ -->
+<section id="research" class="section dark-sec">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">研究</span>
+    <span class="chapter">CHAPTER 02 · 研究</span>
+    <h2 class="sec-title" data-split>Research Universe</h2>
+    <p class="sec-sub">Poke the orbs: they dodge your cursor. Click one to read more.</p>
+  </div>
+  <div class="orb-layout">
+    <div class="orb-field" id="orbField"></div>
+    <aside class="orb-detail" id="orbDetail">
+      <span class="od-jp jp">研究テーマ</span>
+      <h3 id="odTitle">Pick a topic</h3>
+      <p id="odText">Each orb is a thread of Dr Saha's research: from <em>gaikokujin</em> outsiders in manga to AI-made manga and isekai metamorphosis.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ═════════════ JOURNEY ═════════════ -->
+<section id="journey" class="journey">
+  <div class="journey-inner">
+    <div class="sec-head light">
+      <span class="kanji-bg jp" aria-hidden="true">物語</span>
+      <span class="chapter">CHAPTER 03 · 物語</span>
+      <h2 class="sec-title" data-split>The Story So Far</h2>
+      <p class="sec-sub">Every arc, episode by episode →</p>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="runway"><img class="runner" id="runner" src="assets/img/scholar-cat.png" alt="" /><i class="runway-line"></i></div>
+  </div>
+</section>
+
+<!-- ═════════════ PUBLICATIONS ═════════════ -->
+<section id="publications" class="section paper">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">出版</span>
+    <span class="chapter">CHAPTER 04 · 出版</span>
+    <h2 class="sec-title" data-split>The Bookshelf</h2>
+    <p class="sec-sub">Pull a volume off the shelf to open it.</p>
+  </div>
+  <div class="filters" id="pubFilters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="chapter">Book chapters</button>
+    <button data-f="journal">Journal articles</button>
+    <button data-f="book">Edited book</button>
+    <button data-f="upcoming">Upcoming ✦</button>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<!-- ═════════════ ACHIEVEMENTS ═════════════ -->
+<section id="achievements" class="section dark-sec holo-sec">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">実績</span>
+    <span class="chapter">CHAPTER 05 · 実績</span>
+    <h2 class="sec-title" data-split>Achievement Cards</h2>
+    <p class="sec-sub">Ultra-rare pulls. Hover for holo shine, click to flip.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ═════════════ TALKS ═════════════ -->
+<section id="talks" class="section paper">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">講演</span>
+    <span class="chapter">CHAPTER 06 · 講演</span>
+    <h2 class="sec-title" data-split>World Tour</h2>
+    <p class="sec-sub">Conference stages and invited lectures from Cambridge to Kathmandu. Drag the tickets.</p>
+  </div>
+  <div class="filters" id="talkFilters">
+    <button class="on" data-f="all">All stops</button>
+    <button data-f="conf">Conferences</button>
+    <button data-f="invited">Invited lectures</button>
+  </div>
+  <div class="tickets" id="tickets" data-cursor="DRAG"></div>
+</section>
+
+<!-- ═════════════ BLOG ═════════════ -->
+<section id="blog" class="section dark-sec">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">日記</span>
+    <span class="chapter">CHAPTER 07 · 日記</span>
+    <h2 class="sec-title" data-split>From the Dr Otaku Blog</h2>
+    <p class="sec-sub">Essays from <a href="https://www.drotaku.in/blog" target="_blank" rel="noopener">drotaku.in</a>, from Mononoke to Bhediya.</p>
+  </div>
+  <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<!-- ═════════════ SKILLS ═════════════ -->
+<section id="skills" class="section paper">
+  <div class="sec-head">
+    <span class="kanji-bg jp" aria-hidden="true">能力</span>
+    <span class="chapter">CHAPTER 08 · 能力</span>
+    <h2 class="sec-title" data-split>Character Sheet</h2>
+  </div>
+  <div class="sheet">
+    <div class="sheet-card tilt">
+      <div class="sheet-top"><span>PLAYER PROFILE</span><span class="jp">ステータス</span></div>
+      <dl>
+        <dt>Name</dt><dd>Dr Otaku (Ananya Saha)</dd>
+        <dt>Class</dt><dd>Scholar · Manga Sage</dd>
+        <dt>Home base</dt><dd>BIT Mesra, Ranchi</dd>
+        <dt>Guilds</dt><dd>Japan Art History Forum · Comparative Literature Association of India · Comics Studies Society</dd>
+        <dt>Side roles</dt><dd>Peer reviewer for the <em>Journal of Graphic Novels and Comics</em>, <em>Feminist Encounters</em>, Peter Lang and JLLIS. PhD examiner at JNU.</dd>
+      </dl>
+      <h4>Languages</h4>
+      <div class="bars" id="langBars"></div>
+    </div>
+    <div class="sheet-skills">
+      <h4>Equipped skills</h4>
+      <div class="skill-grid" id="skillGrid"></div>
+      <h4>Side quests completed <small>(certifications)</small></h4>
+      <ul class="quests" id="quests"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ CONTACT ═════════════ -->
+<section id="contact" class="section contact">
+  <div class="contact-scene" aria-hidden="true"><div class="contact-sun"></div></div>
+  <div class="contact-grid">
+    <div>
+      <span class="chapter">FINAL CHAPTER · 連絡</span>
+      <h2 class="mega" data-split>Let's<br/>Collaborate!</h2>
+      <p class="contact-copy">Lectures, collaborations, manga or anime research, or just a good isekai recommendation: Dr Otaku would love to hear from you.</p>
+      <div class="contact-actions">
+        <button class="btn primary magnetic" id="copyMail" data-cursor="COPY">✉ otakudoc90@gmail.com</button>
+        <a class="btn ghost magnetic" href="https://www.drotaku.in/_files/ugd/b04788_4a5f3277b1a04de38a1ff23b029be395.pdf" target="_blank" rel="noopener" data-cursor="CV">Read the CV ↗</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/ananya-saha-phd-6259436b/" target="_blank" rel="noopener" class="magnetic" data-cursor="IN">LinkedIn</a>
+        <a href="https://www.instagram.com/drotaku_ananya/" target="_blank" rel="noopener" class="magnetic" data-cursor="IG">Instagram</a>
+        <a href="https://www.facebook.com/drotakucomic" target="_blank" rel="noopener" class="magnetic" data-cursor="FB">Facebook</a>
+        <a href="https://www.drotaku.in" target="_blank" rel="noopener" class="magnetic" data-cursor="WEB">drotaku.in</a>
+      </div>
+    </div>
+    <div class="contact-chara" id="contactChara" data-cursor="HI!">
+      <div class="bubble right" id="contactBubble">Mata ne! またね〜</div>
+      <div class="chara-host" id="charaHost2"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <span>© <span id="yr"></span> Dr Otaku · Ananya Saha</span>
+    <span class="jp hint">↑↑↓↓←→←→ B A</span>
+    <a href="#hero" class="magnetic" data-cursor="UP">Back to top ↑</a>
+  </footer>
+</section>
+</main>
+
+<!-- tour guide cat -->
+<div class="neko" id="neko" aria-live="polite">
+  <div class="neko-bubble" id="nekoBubble">
+    <p class="nb-name">Professor Neko <span class="jp">ネコ先生</span></p>
+    <p class="nb-text" id="nekoText">Nyaa~ Want a tour?</p>
+    <div class="nb-actions" id="nekoActions"></div>
+    <div class="nb-dots" id="nekoDots"></div>
+  </div>
+  <img class="neko-img" id="nekoImg" src="assets/img/scholar-cat.png" alt="Professor Neko, the tour guide cat" data-cursor="NYA!" />
+  <div class="neko-shadow"></div>
+</div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-book" id="modalBook">
+    <button class="modal-close" id="modalClose" aria-label="Close" data-cursor="CLOSE">✕</button>
+    <div class="m-cover" id="mCover"></div>
+    <div class="m-body">
+      <span class="m-type" id="mType"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mVenue"></p>
+      <p class="m-meta" id="mMeta"></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
